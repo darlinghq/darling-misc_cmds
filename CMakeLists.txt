@@ -10,10 +10,16 @@ add_definitions(
 
 add_darling_executable(calendar
 	calendar/calendar.c
+	calendar/dates.c
+	calendar/events.c
 	calendar/io.c
+	calendar/locale.c
+	calendar/parsedata.c
 	calendar/day.c
 	calendar/ostern.c
 	calendar/paskha.c
+	calendar/pom.c
+	calendar/sunpos.c
 	gen/calendar_vers.c
 )
 target_include_directories(calendar PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/calendar)
