@@ -10,10 +10,16 @@ add_definitions(
 
 add_darling_executable(calendar
 	calendar/calendar.c
+	calendar/dates.c
+	calendar/events.c
 	calendar/io.c
+	calendar/locale.c
+	calendar/parsedata.c
 	calendar/day.c
 	calendar/ostern.c
 	calendar/paskha.c
+	calendar/pom.c
+	calendar/sunpos.c
 	gen/calendar_vers.c
 )
 target_include_directories(calendar PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/calendar)
@@ -35,6 +41,7 @@ add_darling_executable(tsort tsort/tsort.c gen/tsort_vers.c)
 
 add_darling_executable(units units/units.c gen/units_vers.c)
 target_include_directories(units PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/units)
+target_link_libraries(units edit)
 
 install(TARGETS calendar ncal cal tsort units leave
 	DESTINATION libexec/darling/usr/bin)
